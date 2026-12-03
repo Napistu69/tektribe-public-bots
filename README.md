@@ -1,0 +1,78 @@
+# Public Bot Mirrors
+
+Open, platform-independent mirrors of five public Grok Bot templates. Each bot ships as a **Hermes Desktop profile** and as a portable **DeepSeek harness** bundle. Both are plain Markdown plus a few small config files, so the persona text also works as drop-in custom instructions in any product.
+
+## The bots (newest first)
+
+| # | Bot | Grok Bot template | Hermes profile | Harness bundle |
+|---|---|---|---|---|
+| 1 | Akashic Advisor · Master of Ancestral Wisdom | [template](https://x.ai/bot/2VoFhJSqXpo982M2TOCKF) | `profiles/akashic-advisor/` | `harness/akashic-advisor/` |
+| 2 | Elemental Alchemist · Master of Clean Molecular Conversion | [template](https://x.ai/bot/gXE3VNxX_FpF8pzSSVVoc) | `profiles/elemental-alchemist/` | `harness/elemental-alchemist/` |
+| 3 | The De-Scryptor · Reverse Transcription Scribe | [template](https://x.ai/bot/9K2d6dPDBqVlxnK6Y5XPv) | `profiles/the-descryptor/` | `harness/the-descryptor/` |
+| 4 | Mantra Master · Chakra, Sound & Breathwork Guide | [template](https://x.ai/bot/VW5Qobf_ntHcWXGIYLUSZ) | `profiles/mantra-master/` | `harness/mantra-master/` |
+| 5 | Tablet Tutor · Akkadian & Sumerian | [template](https://x.ai/bot/5z2ZoQ-HFdom16HgDVz1p) | `profiles/tablet-tutor/` | `harness/tablet-tutor/` |
+
+`MANIFEST.toml` lists every slug with its display name, description, source template URL, and entry file.
+
+## Layout
+
+```text
+MANIFEST.toml
+.env.example
+profiles/<slug>/            # Hermes Desktop
+  SOUL.md                   # persona / system prompt
+  config.yaml               # model/provider settings only, no secrets
+  skills/<category>/<skill-name>/SKILL.md
+harness/<slug>/             # DeepSeek harness (portable)
+  system.md                 # byte-identical to profiles/<slug>/SOUL.md
+  skills/<skill-name>.md    # one Markdown file per skill
+```
+
+There is no `tools.json` because none of these bots needs custom tools, and no `.env` is ever included.
+
+## Quick start: Hermes Desktop
+
+1. Copy a profile directory into your Hermes profiles root, for example `profiles/akashic-advisor/`.
+2. Create `.env` inside that profile from `.env.example` and fill in your own credentials. Never commit it.
+3. In that profile's `config.yaml`, replace `<MODEL_PROVIDER>` and `<MODEL_NAME>` with your own provider and model.
+4. Run it: `hermes -p akashic-advisor "your prompt"`, or pick the profile in Desktop, which lists profiles automatically.
+
+On first use, ask the bot to run its `*-getting-started` skill. Bots keep their working notes in relative files such as `./data/codex.md`, created on first use.
+
+## Quick start: DeepSeek harness
+
+1. Use `harness/<slug>/system.md` as the system prompt of any DeepSeek or other open-weight runtime.
+2. Load the files in `harness/<slug>/skills/` as additional context, or paste one in when you want that procedure.
+3. Put your credentials in your environment using `.env.example` as a guide.
+
+Minimal example against DeepSeek's chat API (set `DEEPSEEK_API_KEY` in your environment first):
+
+```python
+import os
+from pathlib import Path
+import requests
+
+system = Path("harness/akashic-advisor/system.md").read_text(encoding="utf-8")
+response = requests.post(
+    "https://api.deepseek.com/chat/completions",
+    headers={
+        "Authorization": f"Bearer {os.environ['DEEPSEEK_API_KEY']}",
+        "Content-Type": "application/json",
+    },
+    json={
+        "model": "deepseek-chat",
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": "Unpack Gayatri Mantra, Rigveda 3.62.10."},
+        ],
+    },
+)
+response.raise_for_status()
+print(response.json()["choices"][0]["message"]["content"])
+```
+
+## Conventions
+
+- Paths in personas and skills are generic and relative (`./data/...`, `./library/...`, `./lessons/...`).
+- Scheduled routines (daily passage, weekly watch, study drills) are optional and are only used if your runtime supports them.
+- Secrets never live in this repo. Environment-dependent values are `<PLACEHOLDER>` tokens documented in `.env.example`.

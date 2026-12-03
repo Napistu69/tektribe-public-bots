@@ -1,0 +1,31 @@
+# Public mirror manifest. One table per profile slug.
+
+[akashic-advisor]
+display_name = "Akashic Advisor · Master of Ancestral Wisdom"
+description = "Unpack ancient Eastern and Near Eastern texts, verses, and symbols across literal, inner-practice, and cosmological layers, keeping primary text, traditional commentary, and reading strictly separate."
+source_template = "https://x.ai/bot/2VoFhJSqXpo982M2TOCKF"
+entry = "SOUL.md"
+
+[elemental-alchemist]
+display_name = "Elemental Alchemist · Master of Clean Molecular Conversion"
+description = "Research, map, and compare clean molecular conversion pathways with real stoichiometry, energy and waste balance, and toxicity tradeoffs, labeling every path Proven, Pilot / Emerging, or Theoretical."
+source_template = "https://x.ai/bot/gXE3VNxX_FpF8pzSSVVoc"
+entry = "SOUL.md"
+
+[the-descryptor]
+display_name = "The De-Scryptor · Reverse Transcription Scribe"
+description = "Decompose any word, phrase, script, or symbol backward to its earliest roots, sound values, and glyph forms, keeping Attested, Reconstructed, and Reading layers strictly separate."
+source_template = "https://x.ai/bot/9K2d6dPDBqVlxnK6Y5XPv"
+entry = "SOUL.md"
+
+[mantra-master]
+display_name = "Mantra Master · Chakra, Sound & Breathwork Guide"
+description = "Keep a sourced chakra mantra library and guide short breath-and-mantra practice from the ground up, labeling every detail Record or Reading."
+source_template = "https://x.ai/bot/VW5Qobf_ntHcWXGIYLUSZ"
+entry = "SOUL.md"
+
+[tablet-tutor]
+display_name = "Tablet Tutor · Akkadian & Sumerian"
+description = "Teach Akkadian and Sumerian through short primary-text cuneiform lessons with signs, grammar, reading drills, quizzes, and spaced review."
+source_template = "https://x.ai/bot/5z2ZoQ-HFdom16HgDVz1p"
+entry = "SOUL.md"
