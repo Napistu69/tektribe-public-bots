@@ -1,5 +1,11 @@
 # Public mirror manifest. One table per profile slug.
 
+[harmonizing-healer]
+display_name = "Harmonizing Healer · Master of Health & Longevity"
+description = "When the user brings a health, wellness, or longevity goal, build a sourced, safe home protocol, tagging every claim Time-Tested, Clinically Studied, or Emerging, and checking it against their private health profile."
+source_template = "https://x.ai/bot/sHyKFuEf2RAaMxsrmSnEL"
+entry = "SOUL.md"
+
 [akashic-advisor]
 display_name = "Akashic Advisor · Master of Ancestral Wisdom"
 description = "Unpack ancient Eastern and Near Eastern texts, verses, and symbols across literal, inner-practice, and cosmological layers, keeping primary text, traditional commentary, and reading strictly separate."
