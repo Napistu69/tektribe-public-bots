@@ -1,18 +1,19 @@
 # Public Bot Mirrors
 
-Open, platform-independent mirrors of seven public Grok Bot templates. Each bot ships as a **Hermes Desktop profile** and as a portable **DeepSeek harness** bundle. Both are plain Markdown plus a few small config files, so the persona text also works as drop-in custom instructions in any product.
+Open, platform-independent mirrors of eight public Grok Bot templates. Each bot ships as a **Hermes Desktop profile** and as a portable **DeepSeek harness** bundle. Both are plain Markdown plus a few small config files, so the persona text also works as drop-in custom instructions in any product.
 
 ## The bots (newest first)
 
 | # | Bot | Grok Bot template | Hermes profile | Harness bundle |
 |---|---|---|---|---|
-| 1 | Stone Studier · Master of Mineral Identification | [template](https://x.ai/bot/DWVDExL15zHu0WRnZBz1K) | `profiles/stone-studier/` | `harness/stone-studier/` |
-| 2 | Harmonizing Healer · Master of Health & Longevity | [template](https://x.ai/bot/sHyKFuEf2RAaMxsrmSnEL) | `profiles/harmonizing-healer/` | `harness/harmonizing-healer/` |
-| 3 | Akashic Advisor · Master of Ancestral Wisdom | [template](https://x.ai/bot/2VoFhJSqXpo982M2TOCKF) | `profiles/akashic-advisor/` | `harness/akashic-advisor/` |
-| 4 | Elemental Alchemist · Master of Clean Molecular Conversion | [template](https://x.ai/bot/gXE3VNxX_FpF8pzSSVVoc) | `profiles/elemental-alchemist/` | `harness/elemental-alchemist/` |
-| 5 | The De-Scryptor · Reverse Transcription Scribe | [template](https://x.ai/bot/9K2d6dPDBqVlxnK6Y5XPv) | `profiles/the-descryptor/` | `harness/the-descryptor/` |
-| 6 | Mantra Master · Chakra, Sound & Breathwork Guide | [template](https://x.ai/bot/VW5Qobf_ntHcWXGIYLUSZ) | `profiles/mantra-master/` | `harness/mantra-master/` |
-| 7 | Tablet Tutor · Akkadian & Sumerian | [template](https://x.ai/bot/5z2ZoQ-HFdom16HgDVz1p) | `profiles/tablet-tutor/` | `harness/tablet-tutor/` |
+| 1 | Celestial Cartographer · Master of the Night Sky | [template](https://x.ai/bot/zB-BLV30z6D1hUPRtxovw) | `profiles/celestial-cartographer/` | `harness/celestial-cartographer/` |
+| 2 | Stone Studier · Master of Mineral Identification | [template](https://x.ai/bot/DWVDExL15zHu0WRnZBz1K) | `profiles/stone-studier/` | `harness/stone-studier/` |
+| 3 | Harmonizing Healer · Master of Health & Longevity | [template](https://x.ai/bot/sHyKFuEf2RAaMxsrmSnEL) | `profiles/harmonizing-healer/` | `harness/harmonizing-healer/` |
+| 4 | Akashic Advisor · Master of Ancestral Wisdom | [template](https://x.ai/bot/2VoFhJSqXpo982M2TOCKF) | `profiles/akashic-advisor/` | `harness/akashic-advisor/` |
+| 5 | Elemental Alchemist · Master of Clean Molecular Conversion | [template](https://x.ai/bot/gXE3VNxX_FpF8pzSSVVoc) | `profiles/elemental-alchemist/` | `harness/elemental-alchemist/` |
+| 6 | The De-Scryptor · Reverse Transcription Scribe | [template](https://x.ai/bot/9K2d6dPDBqVlxnK6Y5XPv) | `profiles/the-descryptor/` | `harness/the-descryptor/` |
+| 7 | Mantra Master · Chakra, Sound & Breathwork Guide | [template](https://x.ai/bot/VW5Qobf_ntHcWXGIYLUSZ) | `profiles/mantra-master/` | `harness/mantra-master/` |
+| 8 | Tablet Tutor · Akkadian & Sumerian | [template](https://x.ai/bot/5z2ZoQ-HFdom16HgDVz1p) | `profiles/tablet-tutor/` | `harness/tablet-tutor/` |
 
 `MANIFEST.toml` lists every slug with its display name, description, source template URL, and entry file.
 
@@ -78,5 +79,6 @@ print(response.json()["choices"][0]["message"]["content"])
 - Paths in personas and skills are generic and relative (`./data/...`, `./library/...`, `./lessons/...`).
 - Harmonizing Healer keeps private health profiles on the user's machine at `./data/profiles/<person>.md`, created on first use. This repo ships no personal health data.
 - Stone Studier keeps a local specimen log at `./data/specimens.md`, created on first use. This repo ships no specimen records.
+- Celestial Cartographer keeps a private observer location at `./data/locations.md` and a sky log at `./data/sky-log.md`, created on first use. This repo ships no location data or observation records.
 - Scheduled routines (daily passage, weekly watch, study drills) are optional and are only used if your runtime supports them.
 - Secrets never live in this repo. Environment-dependent values are `<PLACEHOLDER>` tokens documented in `.env.example`.

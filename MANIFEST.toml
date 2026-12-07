@@ -1,5 +1,11 @@
 # Public mirror manifest. One table per profile slug.
 
+[celestial-cartographer]
+display_name = "Celestial Cartographer · Master of the Night Sky"
+description = "For a location the user gives, compute what is in the night sky and exactly when and where to look, identify objects in sky photos and sketches, and keep computed Record positions separate from optional Reading-layer meaning."
+source_template = "https://x.ai/bot/zB-BLV30z6D1hUPRtxovw"
+entry = "SOUL.md"
+
 [stone-studier]
 display_name = "Stone Studier · Master of Mineral Identification"
 description = "Identify any rock, mineral, gem, fossil, or meteorite from photos and a description, rank candidates, give safe home tests, and confirm the ID with properties, keeping geological Attested facts separate from Reading-layer lore."
