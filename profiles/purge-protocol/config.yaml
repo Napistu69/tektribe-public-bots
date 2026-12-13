@@ -1,0 +1,5 @@
+# Model/provider/agent settings only. No secrets.
+# Replace each <PLACEHOLDER> token before use. See ../../.env.example.
+model:
+  provider: "<MODEL_PROVIDER>"
+  default: "<MODEL_NAME>"
